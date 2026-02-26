@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EQ Trainer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- SETUP SCREEN -->
+    <div id="screen-setup" class="screen active">
+      <div class="setup-container">
+        <h1 class="logo">EQ Trainer</h1>
+        <p class="subtitle">Identify the filter by ear</p>
+
+        <div class="setup-section">
+          <label class="setup-label">Difficulty</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="difficulty" value="simple" checked>
+              <span class="radio-display">Simple</span>
+              <span class="radio-desc">LP / HP / Bell</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="difficulty" value="advanced">
+              <span class="radio-display">Advanced</span>
+              <span class="radio-desc">+ Shelves, BP, Cuts</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setup-section">
+          <label class="setup-label">Players</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="players" value="1" checked>
+              <span class="radio-display">Solo</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="players" value="2">
+              <span class="radio-display">2P</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="players" value="3">
+              <span class="radio-display">3P</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setup-section">
+          <label class="setup-label" for="round-count">Rounds</label>
+          <select id="round-count" class="select-input">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+
+        <div class="setup-section">
+          <label class="setup-label">Audio Source</label>
+          <div id="drop-zone" class="drop-zone">
+            <span class="drop-label">Drop audio files here or click to browse</span>
+            <button id="btn-clear-wav" class="btn btn-small btn-secondary" style="display:none">Clear</button>
+            <input type="file" id="file-input" multiple accept="audio/*" hidden>
+          </div>
+          <p class="audio-hint">Leave empty to use built-in synth pad</p>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary btn-large">Start Game</button>
+
+        <div class="controls-hint">
+          <p><strong>Controls:</strong> P1: A S D &nbsp;|&nbsp; P2: J K L &nbsp;|&nbsp; P3: &larr; &darr; &rarr;</p>
+          <p>Spacebar = toggle bypass (A/B compare)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUND SCREEN -->
+    <div id="screen-round" class="screen">
+      <div class="round-header">
+        <span id="round-counter" class="round-counter">Round 1 / 10</span>
+        <div id="bypass-indicator" class="bypass-indicator">
+          <span class="bypass-dot"></span>
+          <span class="bypass-label">EQ ON</span>
+        </div>
+        <button id="btn-bypass" class="btn btn-bypass-mobile">Bypass</button>
+      </div>
+
+      <div class="timer-bar">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+
+      <div class="cards-row">
+        <div class="card" data-slot="0">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="key-hints"></div>
+              <span class="slot-label">Left</span>
+            </div>
+            <div class="card-back">
+              <div class="answer-content"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" data-slot="1">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="key-hints"></div>
+              <span class="slot-label">Center</span>
+            </div>
+            <div class="card-back">
+              <div class="answer-content"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" data-slot="2">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="key-hints"></div>
+              <span class="slot-label">Right</span>
+            </div>
+            <div class="card-back">
+              <div class="answer-content"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="score-strip" class="score-strip"></div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="screen-results" class="screen">
+      <div id="results-content" class="results-container"></div>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
